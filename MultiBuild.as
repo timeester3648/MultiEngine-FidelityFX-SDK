@@ -17,6 +17,8 @@ void main(MultiBuild::Workspace& workspace) {
 
 	{
 		MultiBuild::ScopedFilter _(project, "config.platform:Windows");
+		// Note: only the Vulkan libraries are opened
+		properties.deploy_files("amd_fidelityfx_*_vk.dll");
 		// Stage the matching SDK runtime and its dependencies here without renaming binaries.
 		properties.pre_build_commands({
 			"{:copy_directory:} \"{:project.root}Kits/FidelityFX/signedbin\" \"{:project.target_dir}\""
